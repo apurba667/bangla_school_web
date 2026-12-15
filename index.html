@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="সবার জন্য বাংলা স্কুল - অনলাইন বাংলা শিক্ষা ও সাহিত্য প্ল্যাটফর্ম">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="বাংলা স্কুল">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>সবার জন্য বাংলা স্কুল</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* Disable text selection, long-press save callouts, and dragging globally */
+    html, body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Keep text inputs and textareas usable for login, search & comments */
+    input, textarea, [contenteditable="true"] {
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      -ms-user-select: text !important;
+      user-select: text !important;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+
+    /* Blank the entire website if user attempts Print or Save as PDF */
+    @media print {
+      html, body {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+      }
+    }
+
+    #bs-privacy-shield {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      background: #0B1120;
+      color: #FFFFFF;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div id="bs-privacy-shield" aria-hidden="true">
+    <div style="font-size: 20px; font-weight: 700; color: #FB923C;">কনটেন্ট সুরক্ষা সক্রিয়</div>
+    <div style="font-size: 14px; color: #CBD5E1;">এই ওয়েবসাইটে স্ক্রিনশট, কপি বা প্রিন্ট করা নিষিদ্ধ।</div>
+  </div>
+
+  <!-- Web Content Protection Layer -->
+  <script>
+    (function () {
+      function isEditable(target) {
+        if (!target) return false;
+        const tag = target.tagName ? target.tagName.toLowerCase() : '';
+        return tag === 'input' || tag === 'textarea' || target.isContentEditable;
+      }
+
+      let shieldTimer = null;
+      function flashPrivacyShield() {
+        const shield = document.getElementById('bs-privacy-shield');
+        if (!shield) return;
+        shield.style.display = 'flex';
+        clearTimeout(shieldTimer);
+        shieldTimer = setTimeout(function () {
+          shield.style.display = 'none';
+        }, 1200);
+      }
+
+      // Block right-click context menu
+      document.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+      }, true);
+
+      // Block dragging images / elements
+      document.addEventListener('dragstart', function (e) {
+        e.preventDefault();
+      }, true);
+
+      // Block copy / cut outside editable inputs
+      document.addEventListener('copy', function (e) {
+        if (!isEditable(e.target)) {
+          e.preventDefault();
+        }
+      }, true);
+
+      document.addEventListener('cut', function (e) {
+        if (!isEditable(e.target)) {
+          e.preventDefault();
+        }
+      }, true);
+
+      // Block screenshot, print, save, view-source, and DevTools shortcuts
+      document.addEventListener('keydown', function (e) {
+        const key = (e.key || '').toLowerCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+        // PrintScreen key
+        if (key === 'printscreen' || e.keyCode === 44) {
+          e.preventDefault();
+          flashPrivacyShield();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('').catch(function () {});
+          }
+          return false;
+        }
+
+        // F12 DevTools
+        if (key === 'f12' || e.keyCode === 123) {
+          e.preventDefault();
+          return false;
+        }
+
+        // Ctrl/Cmd + P (Print), S (Save), U (View Source)
+        if (ctrlOrMeta && (key === 'p' || key === 's' || key === 'u')) {
+          e.preventDefault();
+          if (key === 'p') flashPrivacyShield();
+          return false;
+        }
+
+        // Ctrl/Cmd + Shift + I / J / C (DevTools) or S (Browser screenshot)
+        if (ctrlOrMeta && e.shiftKey && (key === 'i' || key === 'j' || key === 'c' || key === 's')) {
+          e.preventDefault();
+          if (key === 's') flashPrivacyShield();
+          return false;
+        }
+
+        // macOS Cmd + Shift + 3 / 4 / 5 screenshot shortcuts
+        if (e.metaKey && e.shiftKey && (key === '3' || key === '4' || key === '5')) {
+          e.preventDefault();
+          flashPrivacyShield();
+          return false;
+        }
+
+        // Block Ctrl/Cmd + C / A outside inputs
+        if (ctrlOrMeta && !isEditable(e.target) && (key === 'c' || key === 'a')) {
+          e.preventDefault();
+          return false;
+        }
+      }, true);
+
+      document.addEventListener('keyup', function (e) {
+        if ((e.key || '').toLowerCase() === 'printscreen' || e.keyCode === 44) {
+          flashPrivacyShield();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('').catch(function () {});
+          }
+        }
+      }, true);
+
+      // Hide page during print dialog
+      window.addEventListener('beforeprint', function () {
+        document.documentElement.style.visibility = 'hidden';
+      });
+      window.addEventListener('afterprint', function () {
+        document.documentElement.style.visibility = 'visible';
+      });
+
+      // Block in-browser getDisplayMedia screen capture API
+      if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+        navigator.mediaDevices.getDisplayMedia = function () {
+          return Promise.reject(new DOMException('Screen recording is disabled.', 'NotAllowedError'));
+        };
+      }
+    })();
+  </script>
+
+  <!-- Syncfusion PDF Viewer Web Support -->
+  <script type="module" async>
+    import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.min.mjs';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.worker.min.mjs";
+    window.pdfjsLib = pdfjsLib;
+  </script>
+
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
